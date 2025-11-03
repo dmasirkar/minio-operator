@@ -2,6 +2,29 @@
 
 This repository contains a Kubernetes Operator for deploying and managing MinIO S3 storage on OpenShift 4.x clusters. The operator is built using the [Operator SDK](https://sdk.operatorframework.io/) with Helm charts.
 
+## ⚡ Quick Start - Choose Your Method
+
+**🚀 Want to deploy MinIO right now?** Use the simple deployment:
+```bash
+./deploy-simple.sh
+```
+
+**📖 Need detailed instructions?** See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
+
+### Two Deployment Options:
+
+1. **Direct Deployment** (Recommended - Works immediately)
+   - No image building required
+   - Deploy in < 1 minute
+   - Perfect for development and production
+   - ✅ **Use this if you want MinIO running quickly!**
+
+2. **Operator-Based Deployment** (Advanced)
+   - Requires building container image
+   - Declarative management through Custom Resources
+   - Good for managing multiple MinIO instances
+   - ⚠️ **Requires Docker/Podman and container registry access**
+
 ## Overview
 
 MinIO is a high-performance, S3-compatible object storage system. This operator simplifies the deployment and management of MinIO instances on OpenShift by providing:
