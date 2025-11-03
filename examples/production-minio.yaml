@@ -1,0 +1,78 @@
+apiVersion: storage.example.com/v1alpha1
+kind: Minio
+metadata:
+  name: production-minio
+  namespace: minio-production
+spec:
+  # Production-ready MinIO deployment with higher resources
+  image:
+    repository: quay.io/minio/minio
+    tag: "RELEASE.2024-01-01T00-00-00Z"  # Use specific version for production
+    pullPolicy: IfNotPresent
+
+  credentials:
+    rootUser: "admin"
+    rootPassword: "YourSecurePassword123!"
+
+  persistence:
+    enabled: true
+    storageClassName: "gp3-csi"  # Use your production storage class
+    accessMode: ReadWriteOnce
+    size: 500Gi
+    subPath: minio
+
+  replicaCount: 1
+
+  resources:
+    limits:
+      cpu: 2000m
+      memory: 8Gi
+    requests:
+      cpu: 500m
+      memory: 2Gi
+
+  service:
+    type: ClusterIP
+    apiPort: 9000
+    consolePort: 9090
+
+  routeApi:
+    enabled: true
+    host: "minio-api.apps.your-cluster.example.com"  # Custom hostname
+    tls:
+      enabled: true
+      termination: edge
+      insecureEdgeTerminationPolicy: Redirect
+
+  routeConsole:
+    enabled: true
+    host: "minio-console.apps.your-cluster.example.com"  # Custom hostname
+    tls:
+      enabled: true
+      termination: edge
+      insecureEdgeTerminationPolicy: Redirect
+
+  livenessProbe:
+    enabled: true
+    initialDelaySeconds: 60
+    periodSeconds: 10
+    timeoutSeconds: 5
+    successThreshold: 1
+    failureThreshold: 3
+
+  readinessProbe:
+    enabled: true
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 5
+    successThreshold: 1
+    failureThreshold: 3
+
+  # Production node placement
+  nodeSelector:
+    node-role.kubernetes.io/worker: ""
+  
+  tolerations: []
+  
+  affinity: {}
+

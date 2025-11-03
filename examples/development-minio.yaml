@@ -1,0 +1,55 @@
+apiVersion: storage.example.com/v1alpha1
+kind: Minio
+metadata:
+  name: dev-minio
+  namespace: minio-dev
+spec:
+  # Development MinIO deployment with minimal resources
+  image:
+    repository: quay.io/minio/minio
+    tag: "latest"
+    pullPolicy: Always
+
+  credentials:
+    rootUser: "dev"
+    rootPassword: "devpassword"
+
+  persistence:
+    enabled: true
+    size: 5Gi
+
+  replicaCount: 1
+
+  resources:
+    limits:
+      cpu: 200m
+      memory: 512Mi
+    requests:
+      cpu: 50m
+      memory: 128Mi
+
+  service:
+    type: ClusterIP
+    apiPort: 9000
+    consolePort: 9090
+
+  routeApi:
+    enabled: true
+    tls:
+      enabled: false  # No TLS for development
+
+  routeConsole:
+    enabled: true
+    tls:
+      enabled: false  # No TLS for development
+
+  livenessProbe:
+    enabled: true
+    initialDelaySeconds: 15
+    periodSeconds: 5
+
+  readinessProbe:
+    enabled: true
+    initialDelaySeconds: 5
+    periodSeconds: 5
+

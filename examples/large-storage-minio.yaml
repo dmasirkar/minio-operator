@@ -1,0 +1,62 @@
+apiVersion: storage.example.com/v1alpha1
+kind: Minio
+metadata:
+  name: large-storage-minio
+  namespace: minio
+spec:
+  # MinIO deployment with large storage for data-intensive applications
+  image:
+    repository: quay.io/minio/minio
+    tag: "latest"
+    pullPolicy: IfNotPresent
+
+  credentials:
+    rootUser: "storage-admin"
+    rootPassword: "StorageAdminPass123!"
+
+  persistence:
+    enabled: true
+    storageClassName: ""  # Use default storage class
+    accessMode: ReadWriteOnce
+    size: 1Ti  # 1 Terabyte storage
+    subPath: minio
+
+  replicaCount: 1
+
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 4Gi
+    requests:
+      cpu: 250m
+      memory: 1Gi
+
+  service:
+    type: ClusterIP
+    apiPort: 9000
+    consolePort: 9090
+
+  routeApi:
+    enabled: true
+    tls:
+      enabled: true
+      termination: edge
+      insecureEdgeTerminationPolicy: Redirect
+
+  routeConsole:
+    enabled: true
+    tls:
+      enabled: true
+      termination: edge
+      insecureEdgeTerminationPolicy: Redirect
+
+  livenessProbe:
+    enabled: true
+    initialDelaySeconds: 30
+    periodSeconds: 5
+
+  readinessProbe:
+    enabled: true
+    initialDelaySeconds: 5
+    periodSeconds: 5
+

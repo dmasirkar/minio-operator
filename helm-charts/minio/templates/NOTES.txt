@@ -1,0 +1,36 @@
+MinIO has been deployed successfully!
+
+1. Get the application URLs by running these commands:
+{{- if .Values.routeApi.enabled }}
+  API Route:
+  https://$(oc get route {{ include "minio.fullname" . }}-api -o jsonpath='{.spec.host}')
+{{- end }}
+
+{{- if .Values.routeConsole.enabled }}
+  Console Route:
+  https://$(oc get route {{ include "minio.fullname" . }}-console -o jsonpath='{.spec.host}')
+{{- end }}
+
+2. Get the MinIO credentials:
+  Root User: {{ .Values.credentials.rootUser }}
+  Root Password: {{ .Values.credentials.rootPassword }}
+
+3. To access MinIO Console UI:
+{{- if .Values.routeConsole.enabled }}
+   Open the Console Route URL in your browser and login with the credentials above.
+{{- else }}
+   Port-forward the console port:
+   oc port-forward svc/{{ include "minio.fullname" . }}-service {{ .Values.service.consolePort }}:{{ .Values.service.consolePort }}
+   Then open http://localhost:{{ .Values.service.consolePort }}
+{{- end }}
+
+4. To use MinIO S3 API:
+{{- if .Values.routeApi.enabled }}
+   Use the API Route URL with your S3 client.
+{{- else }}
+   Port-forward the API port:
+   oc port-forward svc/{{ include "minio.fullname" . }}-service {{ .Values.service.apiPort }}:{{ .Values.service.apiPort }}
+   Then use http://localhost:{{ .Values.service.apiPort }}
+{{- end }}
+
+For more information about MinIO, visit: https://min.io/

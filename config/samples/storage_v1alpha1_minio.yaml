@@ -1,0 +1,77 @@
+apiVersion: storage.example.com/v1alpha1
+kind: Minio
+metadata:
+  name: minio-sample
+  namespace: minio
+spec:
+  # MinIO image configuration
+  image:
+    repository: quay.io/minio/minio
+    pullPolicy: IfNotPresent
+    tag: "latest"
+
+  # MinIO credentials
+  credentials:
+    rootUser: "minio"
+    rootPassword: "minio123"
+
+  # Persistent storage configuration
+  persistence:
+    enabled: true
+    storageClassName: ""
+    accessMode: ReadWriteOnce
+    size: 20Gi
+    subPath: minio
+
+  # Deployment configuration
+  replicaCount: 1
+
+  # Resource limits and requests
+  resources:
+    limits:
+      cpu: 250m
+      memory: 1Gi
+    requests:
+      cpu: 20m
+      memory: 100Mi
+
+  # Service configuration
+  service:
+    type: ClusterIP
+    apiPort: 9000
+    consolePort: 9090
+
+  # OpenShift Route for API
+  routeApi:
+    enabled: true
+    host: ""
+    tls:
+      enabled: true
+      termination: edge
+      insecureEdgeTerminationPolicy: Redirect
+
+  # OpenShift Route for Console
+  routeConsole:
+    enabled: true
+    host: ""
+    tls:
+      enabled: true
+      termination: edge
+      insecureEdgeTerminationPolicy: Redirect
+
+  # Health probes
+  livenessProbe:
+    enabled: true
+    initialDelaySeconds: 30
+    periodSeconds: 5
+    timeoutSeconds: 1
+    successThreshold: 1
+    failureThreshold: 3
+
+  readinessProbe:
+    enabled: true
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 1
+    successThreshold: 1
+    failureThreshold: 3

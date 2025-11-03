@@ -1,0 +1,8 @@
+apiVersion: v2
+appVersion: latest
+description: A Helm chart for deploying MinIO S3 storage on OpenShift
+name: minio
+type: application
+version: 0.1.0
+maintainers:
+  - name: dmasirkar

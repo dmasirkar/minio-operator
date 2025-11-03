@@ -1,0 +1,6 @@
+# Use the 'create api' subcommand to add watches to this file.
+- group: storage.example.com
+  version: v1alpha1
+  kind: Minio
+  chart: helm-charts/minio
+#+kubebuilder:scaffold:watch

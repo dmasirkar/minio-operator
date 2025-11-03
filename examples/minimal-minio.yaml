@@ -1,0 +1,15 @@
+apiVersion: storage.example.com/v1alpha1
+kind: Minio
+metadata:
+  name: minimal-minio
+  namespace: minio
+spec:
+  # Minimal MinIO deployment with default settings
+  credentials:
+    rootUser: "minio"
+    rootPassword: "minio123"
+  
+  persistence:
+    enabled: true
+    size: 10Gi
+

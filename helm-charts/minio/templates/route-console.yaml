@@ -1,0 +1,25 @@
+{{- if .Values.routeConsole.enabled -}}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "minio.fullname" . }}-console
+  labels:
+    {{- include "minio.labels" . | nindent 4 }}
+spec:
+  {{- if .Values.routeConsole.host }}
+  host: {{ .Values.routeConsole.host }}
+  {{- end }}
+  to:
+    kind: Service
+    name: {{ include "minio.fullname" . }}-service
+    weight: 100
+  port:
+    targetPort: console
+  {{- if .Values.routeConsole.tls.enabled }}
+  tls:
+    termination: {{ .Values.routeConsole.tls.termination }}
+    insecureEdgeTerminationPolicy: {{ .Values.routeConsole.tls.insecureEdgeTerminationPolicy }}
+  {{- end }}
+  wildcardPolicy: None
+{{- end }}
+
